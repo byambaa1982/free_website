@@ -1,8 +1,12 @@
-import { useState, useEffect } from 'react'
+﻿import { useState, useEffect } from 'react'
+import { useLang } from '../LangContext'
+import t from '../translations'
 
-const links = ['Home', 'Services', 'Projects', 'Contact']
+const NAV_IDS = ['home', 'services', 'projects', 'contact']
 
 export default function Navbar() {
+  const { lang, toggle } = useLang()
+  const tx = t[lang].nav
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -19,17 +23,15 @@ export default function Navbar() {
           scrolled ? 'glass shadow-lg shadow-black/30' : ''
         }`}
       >
-        {/* Logo */}
         <a href="#home" className="text-xl font-bold tracking-tight">
           Tulga<span className="text-[#e8527a]">.</span>
         </a>
 
-        {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-8">
-          {links.map((link) => (
+          {tx.links.map((link, i) => (
             <a
               key={link}
-              href={`#${link.toLowerCase()}`}
+              href={`#${NAV_IDS[i]}`}
               className="relative text-sm font-medium text-gray-400 hover:text-white transition-colors duration-200 group"
             >
               {link}
@@ -38,37 +40,56 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* CTA */}
-        <a
-          href="#contact"
-          className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#e8527a] text-white text-sm font-semibold hover:bg-[#d4446d] hover:shadow-lg hover:shadow-[#e8527a]/30 transition-all duration-300"
-        >
-          Let's Talk
-        </a>
+        <div className="hidden md:flex items-center gap-3">
+          <button
+            onClick={toggle}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full glass text-xs font-bold tracking-widest text-gray-300 hover:text-white hover:bg-white/10 transition-all duration-200"
+            aria-label="Toggle language"
+          >
+            <span className={lang === 'en' ? 'text-[#e8527a]' : 'text-gray-500'}>EN</span>
+            <span className="text-gray-600">|</span>
+            <span className={lang === 'mn' ? 'text-[#e8527a]' : 'text-gray-500'}>МН</span>
+          </button>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#e8527a] text-white text-sm font-semibold hover:bg-[#d4446d] hover:shadow-lg hover:shadow-[#e8527a]/30 transition-all duration-300"
+          >
+            {tx.cta}
+          </a>
+        </div>
 
-        {/* Mobile hamburger */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-white p-1"
-          aria-label="Toggle menu"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {menuOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            )}
-          </svg>
-        </button>
+        <div className="md:hidden flex items-center gap-2">
+          <button
+            onClick={toggle}
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-full glass text-xs font-bold text-gray-300"
+            aria-label="Toggle language"
+          >
+            <span className={lang === 'en' ? 'text-[#e8527a]' : 'text-gray-500'}>EN</span>
+            <span className="text-gray-600">|</span>
+            <span className={lang === 'mn' ? 'text-[#e8527a]' : 'text-gray-500'}>МН</span>
+          </button>
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="text-white p-1"
+            aria-label="Toggle menu"
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              {menuOpen ? (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
 
-      {/* Mobile menu */}
       {menuOpen && (
         <div className="md:hidden mt-2 mx-4 p-5 rounded-2xl glass shadow-xl">
-          {links.map((link) => (
+          {tx.links.map((link, i) => (
             <a
               key={link}
-              href={`#${link.toLowerCase()}`}
+              href={`#${NAV_IDS[i]}`}
               className="block py-3 text-gray-300 hover:text-white font-medium transition-colors border-b border-white/5 last:border-0"
               onClick={() => setMenuOpen(false)}
             >
@@ -80,7 +101,7 @@ export default function Navbar() {
             className="mt-4 block text-center py-3 rounded-full bg-[#e8527a] text-white text-sm font-semibold"
             onClick={() => setMenuOpen(false)}
           >
-            Let's Talk
+            {tx.cta}
           </a>
         </div>
       )}
